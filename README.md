@@ -41,3 +41,10 @@ docker exec -it <wazuh-manager-container> /var/ossec/bin/wazuh-logtest
 ## Technical report
 
 - [Full technical report — v2.4 (26 pages, PDF, Spanish)](docs/Informe_Tecnico_SOC_Wazuh_Suricata_v2_4.pdf)
+
+## Validation status
+
+- **Suricata (`fast.log`):** 4 of 4 custom signatures triggered (`rev:1`).
+- **Wazuh custom rules:** 3 of 4 verified in alerts (`100101`–`100103`); captured alerts for `100103` reflect the previous `T1071` label before the `T1071.001` update.
+- **Pending validation:** Rule `100104`, `rev:2` signature updates (`1000103`, `1000001`), and Suricata log ingestion through agent `001` (captured alerts appear under the Manager, agent `000`).
+- **Syntax check:** `suricata -T` processed 2 of the 3 configured rule files with 0 failed rules.
