@@ -1,0 +1,2 @@
+# [T1595.002] Active Scanning — Custom HTTP scanner User-Agent
+alert http any any -> any any (msg:"BLUE-TEAM-LAB [T1595.002] Custom HTTP Reconnaissance Scanner Detected"; flow:established,to_server; http.user_agent; content:"BlueTeamLab-Scanner"; nocase; classtype:attempted-recon; metadata:mitre_technique_id T1595.002, mitre_tactic Reconnaissance; sid:1000001; rev:2;)

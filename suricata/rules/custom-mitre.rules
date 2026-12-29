@@ -1,0 +1,10 @@
+# wazuh-suricata-blue-team-lab — Custom MITRE ATT&CK Suricata Rules
+
+# [T1046] Network Service Discovery — TCP SYN Port Scan (Nmap -sS)
+alert tcp any any -> any any (msg:"BLUE-TEAM-LAB [T1046] Potential Nmap TCP SYN Port Scan Detected"; flags:S; threshold:type both, track by_src, count 20, seconds 10; classtype:attempted-recon; metadata:mitre_technique_id T1046, mitre_tactic Discovery; sid:1000101; rev:1;)
+
+# [T1110] Brute Force — Repeated SSH Connection Attempts
+alert tcp any any -> any 22 (msg:"BLUE-TEAM-LAB [T1110] Potential SSH Brute Force Activity Detected"; flags:S; threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; metadata:mitre_technique_id T1110, mitre_tactic Credential_Access; sid:1000102; rev:1;)
+
+# [T1071.001] Web Protocols — Suspicious HTTP C2 User-Agent
+alert http any any -> any any (msg:"BLUE-TEAM-LAB [T1071.001] Suspicious HTTP C2 User-Agent Detected"; flow:established,to_server; http.user_agent; content:"C2-Beacon-Lab"; nocase; classtype:trojan-activity; metadata:mitre_technique_id T1071.001, mitre_tactic Command_and_Control; sid:1000103; rev:2;)

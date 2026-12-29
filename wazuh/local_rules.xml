@@ -1,0 +1,44 @@
+<!-- wazuh-suricata-blue-team-lab: custom Wazuh rules mapped to MITRE ATT&CK -->
+<group name="local,suricata,blue_team_lab,">
+
+  <rule id="100101" level="8">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^1000101$</field>
+    <description>Blue Team Lab [T1046]: Potential Nmap TCP SYN port scan detected by Suricata</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>recon,port_scan,attack.T1046,</group>
+  </rule>
+
+  <rule id="100102" level="10">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^1000102$</field>
+    <description>Blue Team Lab [T1110]: Potential SSH brute force activity detected by Suricata</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>brute_force,attack.T1110,</group>
+  </rule>
+
+  <rule id="100103" level="12">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^1000103$</field>
+    <description>Blue Team Lab [T1071.001]: Suspicious HTTP C2 beacon User-Agent detected by Suricata</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+    <group>c2,trojan,attack.T1071.001,</group>
+  </rule>
+
+  <rule id="100104" level="7">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^1000001$</field>
+    <description>Blue Team Lab [T1595.002]: Custom HTTP reconnaissance scanner detected by Suricata</description>
+    <mitre>
+      <id>T1595.002</id>
+    </mitre>
+    <group>recon,web_scan,attack.T1595.002,</group>
+  </rule>
+
+</group>
