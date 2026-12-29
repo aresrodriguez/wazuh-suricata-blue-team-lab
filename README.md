@@ -37,3 +37,7 @@ docker exec -it <wazuh-manager-container> /var/ossec/bin/wazuh-logtest
 - The port scan and SSH rules count SYN packets, so busy legitimate clients can trigger them. The SSH rule does not confirm failed logins.
 - The HTTP rules match static User-Agent strings, which an attacker can easily change.
 - Encrypted (HTTPS) User-Agents are not inspected.
+
+## Technical report
+
+- [Full technical report — v2.4 (26 pages, PDF, Spanish)](docs/Informe_Tecnico_SOC_Wazuh_Suricata_v2_4.pdf)
